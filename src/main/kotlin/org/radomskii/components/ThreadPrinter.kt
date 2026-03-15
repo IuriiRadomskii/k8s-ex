@@ -9,7 +9,7 @@ class ThreadPrinter {
 
     fun printAllThreadNames() {
         Thread.getAllStackTraces().run {
-            this.keys.forEach { println(it.name) }
+            this.keys.forEach { println(it) ;}
         }
     }
 

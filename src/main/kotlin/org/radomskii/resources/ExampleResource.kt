@@ -1,13 +1,13 @@
 package org.radomskii.resources
 
 import io.quarkus.logging.Log
+import jakarta.inject.Named
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
 import jakarta.ws.rs.QueryParam
 import jakarta.ws.rs.core.MediaType
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.radomskii.components.RequestCounter
 import org.radomskii.components.ThreadPrinter
@@ -17,7 +17,7 @@ import java.net.InetAddress
 class ExampleResource(
     private val counter: RequestCounter,
     private val printer: ThreadPrinter,
-    private val scope: CoroutineScope
+    @Named("CustomCoroutineScope") private val scope: CoroutineScope
 ) {
 
     @GET
