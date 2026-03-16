@@ -14,7 +14,7 @@ import org.radomskii.components.ThreadPrinter
 import java.net.InetAddress
 
 @Path("/hello")
-class ExampleResource(
+class HelloResource(
     private val counter: RequestCounter,
     private val printer: ThreadPrinter,
     @Named("CustomCoroutineScope") private val scope: CoroutineScope
