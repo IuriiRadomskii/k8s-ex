@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: q-ex-app
+  labels:
+    app: q-ex-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: q-ex-app
+  template:
+    metadata:
+      name: q-ex-app
+      labels:
+        app: q-ex-app
+    spec:
+      containers:
+        - name: q-ex-app
+          image: iuriiradomskii/k8s-ex:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+      restartPolicy: Always
+      
