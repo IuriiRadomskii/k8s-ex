@@ -6,11 +6,15 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
+import org.eclipse.microprofile.config.inject.ConfigProperty
 import java.net.InetAddress
 import java.util.concurrent.atomic.AtomicLong
 
 @Path("/test")
 class TestResource() {
+
+    @ConfigProperty(name = "some.property", defaultValue = "Default value of some property")
+    lateinit var someProperty: String
 
     val counter = AtomicLong()
 
@@ -27,6 +31,7 @@ class TestResource() {
                 "    $key=${values.joinToString(",")}"
             }
         return "Hello from q-ex-app!" +
+                "\nSome property is $someProperty" +
                 "\nHost is $host " +
                 "\nRequest number is ${counter.addAndGet(1)}" +
                 "\nThread is: $currentThread" +

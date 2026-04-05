@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: q-ex-app-props
+data:
+  SOME_PROPERTY: "Property value from ConfigMap"
+  NGINX_SERVICE_NAME: "my-nginx-service"
+
