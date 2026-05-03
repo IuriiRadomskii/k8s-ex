@@ -1,5 +1,6 @@
 package org.radomskii.resources
 
+import io.quarkus.logging.Log
 import jakarta.ws.rs.GET
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces
@@ -7,8 +8,10 @@ import jakarta.ws.rs.core.Context
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
 import org.eclipse.microprofile.config.inject.ConfigProperty
+import org.jboss.logging.Logger
 import java.net.InetAddress
 import java.util.concurrent.atomic.AtomicLong
+
 
 @Path("/test")
 class TestResource() {
@@ -20,10 +23,11 @@ class TestResource() {
 
     @GET
     @Produces(MediaType.TEXT_PLAIN)
-    fun hello(@Context headers: HttpHeaders): String {
+    fun test(@Context headers: HttpHeaders): String {
+        Log.log(Logger.Level.INFO, "GET /test")
         val host = InetAddress.getLocalHost()
         val currentThread = Thread.currentThread().name
-        print(headers.requestHeaders)
+        Log.log(Logger.Level.INFO, headers.requestHeaders)
         val keyVal = headers.requestHeaders
             .entries
             .sortedBy { it.key }
